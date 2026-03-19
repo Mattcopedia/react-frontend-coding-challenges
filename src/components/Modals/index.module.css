@@ -1,0 +1,87 @@
+/* Why:
+absolute → relative to parent (.container)
+fixed → relative to viewport (screen) ✅ */
+/* 👉 Transitions only work when a value changes
+No change = no animation */
+
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Black color with 50% transparency */
+  background: rgba(0, 0, 0, 0.5); /* dark overlay:  */
+  opacity: 0; /* with opacity 0 backdrop does not show initially*/
+  /* This means You cannot click it and Clicks go through to elements behind it */
+  pointer-events: none;
+  /* transition: property duration timing-function; */
+  /* When opacity changes: it fades in/out smoothly (0.3 seconds) */
+  /* Transition must be on the base element */
+  transition: opacity 0.3s ease;
+}
+
+.backdropOpen {
+  opacity: 1;
+  /* 👉 Now clickable, clicking outside modal becomes possible */
+  pointer-events: auto;
+}
+
+.modalButton {
+  margin: auto;
+  padding: 10px;
+  border-radius: 4px;
+  width: 100px;
+  cursor: pointer;
+}
+
+.modalPopup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+
+  /* This is key: translate(Horizontal X, Vertical Y)
+-50% → shift left by half its width
+-60% → shift up slightly MORE than center
+modal starts slightly above center (for animation) 
+ */
+
+  transform: translate(-50%, -60%); /* start above */
+  z-index: 10;
+  padding: 16px;
+  background-color: cyan;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  /* Two animations:
+    opacity → fade in
+    transform → slide down */
+  transition:
+    transform 0.35s ease,
+    opacity 0.3s ease;
+}
+
+.modalPopupOpen {
+  transform: translate(-50%, -50%); /* drop into view */
+  opacity: 1;
+  /* Now clickable */
+  pointer-events: auto;
+}
+
+.closeModalIcon {
+  display: flex;
+  justify-self: flex-end;
+  cursor: pointer;
+}
+.closeModalIcon:hover {
+  background: cadetblue;
+}
+.container {
+  position: relative;
+}
+
+/* 👉 This is the standard centering formula:
+
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%); */

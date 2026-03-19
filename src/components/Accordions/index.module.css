@@ -1,0 +1,44 @@
+.container {
+  margin-top: 20px;
+  position: relative;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border: 0.2px solid black;
+  border-right: none;
+  border-left: none;
+  width: 50%;
+  margin-left: 20px;
+}
+.accordionLabel {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.accordionClose {
+  max-height: 0;
+  transition:
+    opacity 0.3s ease,
+    max-height 0.4s ease;
+  opacity: 0;
+  text-align: left;
+}
+.accordionOpen {
+  opacity: 1;
+  max-height: 200px;
+}
+.icon {
+  background-color: lightgrey;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 16px;
+}
+.icon:hover {
+  background-color: grey;
+}
+
+/* .
+🧠 Why this breaks smooth animation
+Remember this rule:
+❗ Transitions only work when a value changes on an existing element 
+👉 You cannot animate height: auto so we use max-height
+*/
